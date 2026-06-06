@@ -1,4 +1,4 @@
-.titulo{
+.titulo {
     text-align: center;
     background-color: black;
     color: white;
@@ -6,20 +6,25 @@
     font-size: 25px;
 }
 
-html, body{
-   margin: 0%;
-   background-color: #2f4f30;
-   color: white;
+html,
+body {
+    margin: 0%;
+    background-color: #2f4f30;
+    color: white;
 }
 
-.carta{
+.carta-wrapper {
+    position: absolute;
+}
+
+.carta {
     width: 100px;
-    position: relative;
     height: auto;
-    left: 100px;
-    margin-left: -75px;
 }
 
-#computadora-cartas, #jugador-cartas{
+#computadora-cartas,
+#jugador-cartas {
+    position: relative;
     height: 180px;
+    display: flex;
 }

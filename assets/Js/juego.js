@@ -34,12 +34,34 @@ function renderCarta(carta, elementoId) {
     const wrapper = document.createElement('div');
     wrapper.className = 'carta-wrapper';
     wrapper.appendChild(img);
+    // posicionar según cantidad de cartas (superposición)
+    const numCartas = cont.children.length;
+    wrapper.style.marginLeft = (numCartas * 60) + 'px';
     cont.appendChild(wrapper);
 }
 
 function clearCartas() {
     document.getElementById('jugador-cartas').innerHTML = '';
     document.getElementById('computadora-cartas').innerHTML = '';
+}
+
+function repartirCartasIniciales() {
+    // 2 cartas al jugador
+    for (let i = 0; i < 2; i++) {
+        if (!deck.length) break;
+        const carta = deck.pop();
+        const valor = valorCarta(carta);
+        renderCarta(carta, 'jugador-cartas');
+        actualizarPuntajeJugador(valor);
+    }
+    // 2 cartas a la computadora
+    for (let i = 0; i < 2; i++) {
+        if (!deck.length) break;
+        const carta = deck.pop();
+        const valor = valorCarta(carta);
+        renderCarta(carta, 'computadora-cartas');
+        actualizarPuntajeComputadora(valor);
+    }
 }
 
 function valorCarta(carta) {
@@ -68,6 +90,7 @@ function reiniciarJuego() {
     clearCartas();
     document.getElementById("puntajeJugador").innerText = puntosJugador;
     document.getElementById("puntajeComputadora").innerText = puntosComputadora;
+    repartirCartasIniciales();
 }
 
 function terminarJuego(mensaje) {
