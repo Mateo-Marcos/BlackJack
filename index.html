@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackJack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="titulo">
+    BlackJack
+</header>
+
+<div class="row mt-2">
+    <div class="col text-center">
+            <button class="btn btn-danger" id="btnNuevoJuego">Nuevo juego</button>
+            <button class="btn btn-primary"  id="btnPedir">Pedir carta</button>
+            <button class="btn btn-primary" id="btnDetener">Detener</button>
+            
+    </div>
+</div>
+
+
+<div class="row container mt-2">
+    <div class="col">
+        <h1>Jugador 1 - <small id="puntajeJugador">0</small></h1>
+        <div id="jugador-cartas">
+            <img class="carta" src="assets/Img/cartas/10H.png">
+        </div>
+    </div>
+</div>
+
+<div class="row container mt-2">
+    <div class="col">
+        <h1>Computadora - <small id="puntajeComputadora">0</small></h1>
+        <div id="computadora-cartas">
+            <img class="carta" src="assets/Img/cartas/2H.png">
+        </div>
+    </div>
+</div>
+
+
+<script src="assets/Js/underscore-min.js"></script>
+<script src="assets/Js/juego.js"></script>
+</body>
+</html>
