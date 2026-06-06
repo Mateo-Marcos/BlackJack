@@ -23,6 +23,25 @@ function mezclarDeck() {
     deck = _.shuffle(deck);
 }
 
+function renderCarta(carta, elementoId) {
+    if (!carta) return;
+    const cont = document.getElementById(elementoId);
+    // crear imagen
+    const img = document.createElement('img');
+    img.src = `assets/Img/cartas/${carta}.png`;
+    img.className = 'carta';
+    // contenedor
+    const wrapper = document.createElement('div');
+    wrapper.className = 'carta-wrapper';
+    wrapper.appendChild(img);
+    cont.appendChild(wrapper);
+}
+
+function clearCartas() {
+    document.getElementById('jugador-cartas').innerHTML = '';
+    document.getElementById('computadora-cartas').innerHTML = '';
+}
+
 function valorCarta(carta) {
     const valor = carta.substring(0, carta.length - 1);
     if (isNaN(valor)) {
@@ -46,6 +65,7 @@ function reiniciarJuego() {
     mezclarDeck();
     puntosJugador = 0;
     puntosComputadora = 0;
+    clearCartas();
     document.getElementById("puntajeJugador").innerText = puntosJugador;
     document.getElementById("puntajeComputadora").innerText = puntosComputadora;
 }
@@ -58,8 +78,13 @@ function terminarJuego(mensaje) {
 }
 
 function pedirCarta() {
+    if (!deck.length) {
+        alert("Mazo vacío, inicia un nuevo juego");
+        return;
+    }
     const carta = deck.pop();
     const valor = valorCarta(carta);
+    renderCarta(carta, 'jugador-cartas');
     actualizarPuntajeJugador(valor);
     if (puntosJugador > 21) {
         terminarJuego("Perdiste, te pasaste de 21");
@@ -77,7 +102,9 @@ btnNuevoJuego.addEventListener("click", reiniciarJuego);
 const btnDetenerJuego = document.getElementById("btnDetener");
 btnDetenerJuego.addEventListener("click", () => {
     while (puntosComputadora < puntosJugador && puntosJugador <= 21) {
+        if (!deck.length) break;
         const carta = deck.pop();
+        renderCarta(carta, 'computadora-cartas');
         actualizarPuntajeComputadora(valorCarta(carta));
     }
 
@@ -87,6 +114,8 @@ btnDetenerJuego.addEventListener("click", () => {
         terminarJuego("Perdiste, la computadora tiene más puntos");
     } else if (puntosComputadora === puntosJugador) {
         terminarJuego("Empate, nadie gana");
+    } else {
+        terminarJuego("Ganaste, tienes más puntos que la computadora");
     }
 });
 
